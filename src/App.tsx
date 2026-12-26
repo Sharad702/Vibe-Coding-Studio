@@ -18,6 +18,7 @@ function App() {
   const navigateTo = (page: string) => {
     setCurrentPage(page);
     setIsMenuOpen(false);
+    window.scrollTo(0, 0);
   };
 
   const handleInputChange = useCallback((e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -66,6 +67,30 @@ function App() {
       alert('Failed to submit. Please check your connection and try again.');
     }
   }, [formData]);
+
+  const builtApps = [
+    {
+      icon: <PieChart className="w-8 h-8 text-purple-600" />,
+      name: "AgentPulse",
+      description: "Monitoring platform for AI agents that shows every step, cost and error in one place.",
+      features: ["Step-by-step traces", "Cost breakdown per call", "Error tracking", "Secret and PII detection"],
+      url: "https://useagentpulse.vercel.app/"
+    },
+    {
+      icon: <Users className="w-8 h-8 text-orange-600" />,
+      name: "Sonu Caterers",
+      description: "Website for a catering company in Kota, covering weddings, corporate events and family functions.",
+      features: ["Service showcase", "Cuisine and live counter guide", "Photo gallery", "Event planning on WhatsApp"],
+      url: "https://sonu-caterers.vercel.app/"
+    },
+    {
+      icon: <Smartphone className="w-8 h-8 text-green-600" />,
+      name: "NutriScan",
+      description: "Scan food products and get instant AI-powered nutrition insights.",
+      features: ["Instant scan", "Ingredient check", "Health score"],
+      url: "https://ai-based-nutriscan-production.up.railway.app/"
+    }
+  ];
 
   const exampleApps = [
     {
@@ -263,9 +288,48 @@ function App() {
       <section className="py-20 bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-6">Example Apps We've Built</h1>
+            <h1 className="text-4xl md:text-5xl font-bold text-white mb-6">What We've Built</h1>
             <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-              Each app is uniquely crafted for our clients' specific needs. Here's what we can create for you.
+              Real projects, live right now. Open them and take a look.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {builtApps.map((app, index) => (
+              <div key={index} className="bg-gray-800 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 p-6 border border-gray-700">
+                <div className="flex items-center mb-4">
+                  {app.icon}
+                  <h3 className="text-xl font-semibold text-white ml-3">{app.name}</h3>
+                </div>
+                <p className="text-gray-300 mb-4 leading-relaxed">{app.description}</p>
+                <div className="space-y-2">
+                  <h4 className="font-medium text-white">Key Features:</h4>
+                  <ul className="space-y-1">
+                    {app.features.map((feature, idx) => (
+                      <li key={idx} className="flex items-center text-sm text-gray-300">
+                        <Check className="w-4 h-4 text-green-500 mr-2 flex-shrink-0" />
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <a
+                  href={app.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center mt-6 text-blue-400 font-medium hover:text-blue-300"
+                >
+                  View Live
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </a>
+              </div>
+            ))}
+          </div>
+
+          <div className="text-center mt-20 mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">What We Can Build</h2>
+            <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+              A few ideas for what we can create for you.
             </p>
           </div>
 
